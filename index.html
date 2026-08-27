@@ -290,7 +290,21 @@ const QUIZ_DATA = {
 };
 
 let audioCtx = null, chosenVoice = null;
-function initAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)()}
+let currentAudioElement = null; // Track fallback audio for WebViews
+
+function initAudio(){
+    if(!audioCtx) audioCtx = new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume(); // CRITICAL FOR WEBVIEW
+}
+
+function stopAllAudio() {
+    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if(currentAudioElement) {
+        currentAudioElement.pause();
+        currentAudioElement = null;
+    }
+}
+
 function playSound(type){
     if(!state.audioEnabled)return;
     initAudio();
@@ -313,20 +327,39 @@ function pickVoice(){
 
 function speakText(text,onend){
     if(!state.audioEnabled){if(onend)onend();return;}
+    stopAllAudio();
+
+    // Fallback TTS using Google Translate Audio (Works internally in WebViews without native TTS)
+    const playFallback = () => {
+        try {
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(text)}&tl=ml&client=tw-ob`;
+            currentAudioElement = new Audio(url);
+            if(onend) currentAudioElement.onended = onend;
+            currentAudioElement.onerror = () => { if(onend) onend(); };
+            currentAudioElement.play().catch(e => { if(onend) onend(); });
+        } catch(e) { if(onend) onend(); }
+    };
+
     if('speechSynthesis'in window){
-        window.speechSynthesis.cancel();
+        const voices = window.speechSynthesis.getVoices();
+        if(voices.length === 0) {
+            playFallback();
+            return;
+        }
         const u=new SpeechSynthesisUtterance(text);
         u.lang='ml-IN'; 
         u.rate=0.85; 
         const v=chosenVoice||pickVoice();
         if(v)u.voice=v;
         if(onend)u.onend=onend;
-        u.onerror=function(){if(onend)onend()};
+        u.onerror=function(){ playFallback(); };
         window.speechSynthesis.speak(u);
-    }else if(onend)onend();
+    } else {
+        playFallback();
+    }
 }
 
-function toggleAudio(){state.audioEnabled=!state.audioEnabled;document.getElementById('btnAudioToggle').innerText=state.audioEnabled?'🔊':'🔇';if(!state.audioEnabled)window.speechSynthesis.cancel()}
+function toggleAudio(){state.audioEnabled=!state.audioEnabled;document.getElementById('btnAudioToggle').innerText=state.audioEnabled?'🔊':'🔇';if(!state.audioEnabled)stopAllAudio()}
 function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen().catch(()=>{})}else if(document.exitFullscreen){document.exitFullscreen()}}
 function printPage(){playSound('click');window.print()}
 function downloadPage(){
@@ -386,7 +419,7 @@ function genericCheck(selClass,resultId){
 
 function showScreen(id){
     playSound('click');
-    if('speechSynthesis'in window)window.speechSynthesis.cancel();
+    stopAllAudio();
     document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
     const t=document.getElementById(id);
     if(t)t.classList.add('active');
@@ -470,7 +503,7 @@ function renderRead(body,lessonId){
 
     let reading=false;
     document.getElementById('readAllBtn').onclick=function(){
-        if(reading){window.speechSynthesis.cancel();reading=false; this.innerText='🔊 കേൾക്കാം'; return}
+        if(reading){stopAllAudio();reading=false; this.innerText='🔊 കേൾക്കാം'; return}
         reading=true; let i=0; this.innerText='⏹️ നിർത്തുക';
         function next(){if(i>=lines.length||!reading){reading=false; document.getElementById('readAllBtn').innerText='🔊 കേൾക്കാം'; return}speakText(lines[i],()=>{i++;next()})}
         next();
@@ -737,6 +770,9 @@ window.onload=function(){
         window.speechSynthesis.getVoices();
         window.speechSynthesis.onvoiceschanged=pickVoice;
     }
+    // Unlock audio context for mobile applications/WebViews
+    document.body.addEventListener('touchstart', initAudio, {once:true});
+    document.body.addEventListener('click', initAudio, {once:true});
 };
 
 </script>
