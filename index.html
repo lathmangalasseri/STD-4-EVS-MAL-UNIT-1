@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ml" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ജീവികളും ചുറ്റുപാടും - STD 4 EVS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700;800&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#00BCD4;--secondary:#FF4081;--accent:#FFC107;--blue:#03A9F4;--purple:#9C27B0;--teal:#009688;--shadow:0 8px 20px rgba(0,0,0,.15);--radius:20px}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;margin:0;padding:0}
+body{background:linear-gradient(180deg,#E1F5FE 0%,#E8F5E9 40%,#fff 70%);min-height:100vh;overflow-x:hidden;color:#263238;font-family:'Anek Malayalam',sans-serif}
+h1,h2,h3{font-family:'Anek Malayalam',sans-serif;font-weight:700}
+.ml{font-family:'Anek Malayalam',sans-serif;font-weight:600}
+#app{position:relative;z-index:1;max-width:1050px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:15px}
+
+header{background:rgba(255,255,255,.97);padding:12px 20px;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px}
+.logo-area{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-area h1{font-size:1.35rem;color:var(--primary);font-weight:800}
+.logo-area .sub{font-size:.9rem;color:#00838F;font-weight:600}
+.logo-area span{font-size:.8rem;background:var(--accent);color:#333;padding:3px 10px;border-radius:12px;font-weight:bold}
+.stats-bar{display:flex;align-items:center;gap:15px;background:#FFF9C4;padding:8px 16px;border-radius:30px;border:2px solid #FBC02D;font-weight:bold;font-size:1.05rem}
+.stat-item{display:flex;align-items:center;gap:5px}
+.controls{display:flex;gap:8px}
+.icon-btn{background:#fff;border:2px solid #E0E0E0;width:40px;height:40px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:1.1rem;cursor:pointer;box-shadow:0 3px 6px rgba(0,0,0,.1)}
+.icon-btn:hover{transform:scale(1.1)}
+.progress-container{width:100%;background:rgba(255,255,255,.6);height:10px;border-radius:10px;overflow:hidden;margin-bottom:15px;box-shadow:inset 0 2px 4px rgba(0,0,0,.1)}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#00BCD4,#4DD0E1);transition:width .4s ease}
+
+.screen{display:none;flex-direction:column;align-items:center;width:100%;flex:1;animation:fadeIn .3s ease-in-out}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.home-card{background:rgba(255,255,255,.95);border-radius:25px;padding:30px 20px;text-align:center;box-shadow:var(--shadow);width:100%;max-width:800px;margin:auto;border:4px solid #fff}
+.main-title{color:#0097A7;font-size:2rem;margin-bottom:6px}
+.sub-title{color:#E65100;font-size:1.2rem;margin-bottom:8px;font-weight:700}
+.quote-box {background: #E8F5E9; border-left: 5px solid #4CAF50; padding: 12px 15px; margin: 15px auto; max-width: 600px; font-style: italic; color: #2E7D32; border-radius: 8px; font-weight:600;}
+
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:100%}
+.btn-menu{padding:16px 18px;border:none;border-radius:20px;font-size:1.1rem;font-weight:700;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 0 rgba(0,0,0,.2);text-shadow:1px 1px 2px rgba(0,0,0,.3);transition:all .2s;font-family:'Anek Malayalam',sans-serif}
+.btn-menu:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.b1{background:linear-gradient(135deg,#00BCD4,#0097A7)}.b2{background:linear-gradient(135deg,#FF4081,#F50057)}
+.b3{background:linear-gradient(135deg,#2196F3,#1E88E5)}.b4{background:linear-gradient(135deg,#9C27B0,#8E24AA)}
+.b5{background:linear-gradient(135deg,#009688,#00897B)}.b6{background:linear-gradient(135deg,#FF9800,#FB8C00)}
+.b7{background:linear-gradient(135deg,#795548,#6D4C41)}.b8{background:linear-gradient(135deg,#607D8B,#546E7A)}
+.b9{background:linear-gradient(135deg,#3F51B5,#3949AB)}.b10{background:linear-gradient(135deg,#EC407A,#D81B60)}
+.b11{background:linear-gradient(135deg,#8D6E63,#6D4C41)}.b12{background:linear-gradient(135deg,#26C6DA,#00ACC1)}
+.b13{background:linear-gradient(135deg,#7CB342,#558B2F)}.b14{background:linear-gradient(135deg,#FFB300,#FF8F00)}
+.b18{background:linear-gradient(135deg,#26A69A,#00897B)}
+
+.lesson-pick{background:#fff;border:3px solid #80DEEA;border-radius:18px;padding:18px 22px;margin-bottom:14px;cursor:pointer;display:flex;align-items:center;gap:14px;box-shadow:0 4px 12px rgba(0,0,0,.08);transition:all .2s;width:100%;max-width:520px}
+.lesson-pick:hover{border-color:#00BCD4;background:#E0F7FA;transform:translateY(-3px)}
+.lesson-pick .lp-emoji{font-size:2.4rem}
+.lesson-pick .lp-title{font-size:1.3rem;font-weight:800;color:#00838F;font-family:'Anek Malayalam',sans-serif}
+.lesson-pick .lp-sub{font-size:1rem;color:#546E7A;font-weight:600}
+.section-header{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;background:#fff;padding:12px 20px;border-radius:15px;box-shadow:var(--shadow);flex-wrap:wrap;gap:10px}
+.section-title{font-size:1.3rem;color:var(--primary);font-weight:800;display:flex;align-items:center;gap:8px;font-family:'Anek Malayalam',sans-serif}
+.back-btn{background:linear-gradient(135deg,#607D8B,#546E7A);color:#fff;border:none;padding:8px 20px;border-radius:20px;font-weight:bold;cursor:pointer;font-family:'Anek Malayalam',sans-serif;font-size:1rem}
+
+.content-box{background:rgba(255,255,255,.97);border-radius:22px;padding:24px;box-shadow:var(--shadow);width:100%;max-width:850px;margin:0 auto 20px;border:3px solid #fff}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;width:100%;padding-bottom:20px}
+.story-title-wrap{text-align:center;width:100%;margin-bottom:18px}
+.story-title{text-align:center;font-size:1.5rem;margin-bottom:16px;background:linear-gradient(90deg,#A5D6A7,#81C784);display:inline-block;padding:8px 30px;border-radius:30px;color:#1B5E20!important;font-weight:800}
+.story-para{background:#F1F8E9;border-left:5px solid #4CAF50;padding:14px 18px;border-radius:14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.story-para p{font-size:1.2rem;line-height:1.9;flex:1;min-width:250px;font-weight:600}
+.mini-play{background:#4CAF50;color:#fff;border:none;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.1rem;flex-shrink:0}
+.read-all-btn{background:linear-gradient(135deg,#4CAF50,#388E3C);color:#fff;border:none;padding:12px 30px;border-radius:25px;font-size:1.1rem;font-weight:bold;cursor:pointer;margin-bottom:18px;box-shadow:0 4px 10px rgba(76,175,80,.4);font-family:'Anek Malayalam',sans-serif}
+
+.activity-block{background:#FFF8E1;border:2px solid #FFE082;border-radius:18px;padding:20px;margin-bottom:22px;width:100%}
+.activity-heading{color:#E65100;font-size:1.25rem;margin-bottom:14px;font-weight:800;}
+.activity-sub{font-size:1rem;color:#455A64;margin-bottom:10px;font-weight:600}
+.fillbox{border:2px solid #90A4AE;border-radius:10px;padding:6px 10px;font-size:1.1rem;font-family:'Anek Malayalam',sans-serif;font-weight:700;color:#00838F;min-width:130px;text-align:center;background:#fff}
+.check-btn{background:var(--primary);color:#fff;border:none;padding:8px 22px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px;font-family:'Anek Malayalam',sans-serif;font-size:1.1rem}
+.result-msg{font-weight:bold;margin-top:8px;font-size:1.1rem}
+.model-answer-box{background:#F3E5F5;border:2px solid #CE93D8;border-radius:14px;padding:14px 18px;margin-top:10px;font-size:1.1rem;line-height:1.9;display:none;font-weight:600}
+.reveal-model-btn{background:var(--purple);color:#fff;border:none;padding:8px 20px;border-radius:18px;font-size:1rem;cursor:pointer;margin-top:6px;font-weight:bold;font-family:'Anek Malayalam',sans-serif}
+.write-box{width:100%;min-height:100px;border:2px dashed #90A4AE;border-radius:12px;padding:10px 14px;font-size:1.1rem;font-family:'Anek Malayalam',sans-serif;margin-bottom:10px;resize:vertical;font-weight:600}
+
+.game-box{background:rgba(255,255,255,.95);border-radius:25px;padding:25px;box-shadow:var(--shadow);width:100%;max-width:750px;margin:0 auto;display:flex;flex-direction:column;align-items:center;border:4px solid #fff}
+.game-instruction{font-size:1.2rem;color:#37474F;margin-bottom:20px;text-align:center;background:#E1F5FE;padding:8px 20px;border-radius:20px;font-weight:bold;font-family:'Anek Malayalam',sans-serif}
+.options-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;max-width:580px}
+.option-btn{background:#fff;border:3px solid #80DEEA;padding:14px;border-radius:18px;font-size:1.2rem;font-weight:bold;color:#00838F!important;cursor:pointer;box-shadow:0 4px 0 #4DD0E1;font-family:'Anek Malayalam',sans-serif}
+.option-btn:hover{background:#E1F5FE}
+.option-btn.correct{background:#C8E6C9!important;border-color:#4CAF50!important;color:#2E7D32!important;box-shadow:0 4px 0 #388E3C!important}
+.option-btn.wrong{background:#FFCDD2!important;border-color:#F44336!important;color:#C62828!important;box-shadow:0 4px 0 #D32F2F!important}
+.quiz-q{background:#fff;border-radius:16px;padding:16px 20px;margin-bottom:16px;box-shadow:0 3px 10px rgba(0,0,0,.08);border-left:5px solid var(--primary)}
+.quiz-q .qtext{font-size:1.2rem;margin-bottom:12px;font-weight:bold}
+.quiz-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quiz-opt{background:#F5F5F5;border:2px solid #E0E0E0;border-radius:12px;padding:10px;cursor:pointer;text-align:center;font-size:1.1rem;font-weight:600}
+.quiz-opt.picked{border-color:var(--primary);background:#E1F5FE}
+.quiz-opt.correct-ans{border-color:#4CAF50;background:#C8E6C9}
+.quiz-opt.wrong-ans{border-color:#F44336;background:#FFCDD2}
+.submit-quiz-btn{background:linear-gradient(135deg,#00BCD4,#00838F);color:#fff;border:none;padding:14px 40px;border-radius:25px;font-size:1.2rem;font-weight:bold;cursor:pointer;margin-top:10px;box-shadow:0 4px 10px rgba(0,188,212,.4);font-family:'Anek Malayalam',sans-serif}
+.quiz-score-box{background:#FFF9C4;border:2px solid #FBC02D;border-radius:18px;padding:18px;text-align:center;font-size:1.3rem;font-weight:bold;margin-bottom:18px}
+
+.modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.7);z-index:100;display:none;justify-content:center;align-items:center;padding:20px}
+.modal-overlay.active{display:flex}
+.reward-card{background:#fff;border-radius:30px;padding:30px;text-align:center;max-width:480px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.3);border:5px solid #FFD54F}
+.reward-icon{font-size:3.6rem;margin-bottom:10px}
+.reward-title{color:#00838F;font-size:2rem;margin-bottom:8px;font-weight:800}
+.reward-subtitle{color:#E65100;font-size:1.2rem;margin-bottom:18px;font-weight:600}
+.primary-action-btn{background:linear-gradient(135deg,#00BCD4,#00838F);color:#fff;border:none;padding:12px 28px;border-radius:25px;font-size:1.1rem;font-weight:bold;cursor:pointer;font-family:'Anek Malayalam',sans-serif}
+.unit-qp-paper{background:#fff;border:2px solid #333;border-radius:8px;padding:28px 32px;font-family:'Anek Malayalam',sans-serif;color:#111;line-height:1.6}
+.unit-qp-paper .qp-school{text-align:center;font-size:1.15rem;font-weight:bold;margin-bottom:4px}
+.unit-qp-paper .qp-title{text-align:center;font-size:1.45rem;font-weight:bold;margin:8px 0 4px;text-decoration:underline}
+.unit-qp-paper .qp-meta{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:1.05rem;margin:12px 0 18px;border-bottom:2px solid #333;padding-bottom:10px;font-weight:600}
+.unit-qp-paper .qp-act{margin-bottom:22px}
+.unit-qp-paper .qp-act-h{font-weight:bold;font-size:1.15rem;margin-bottom:8px;border-left:4px solid #00838F;padding-left:10px}
+.unit-qp-paper .qp-act p,.unit-qp-paper .qp-act li{font-size:1.1rem;margin-bottom:6px;font-weight:600}
+.unit-qp-paper .qp-lines{border-bottom:1px dotted #999;height:24px;margin:6px 0}
+.unit-qp-paper .qp-footer{text-align:center;margin-top:24px;font-size:1rem;border-top:1px solid #999;padding-top:10px;font-weight:600}
+
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:15px}
+.album-card{background:#fff;border:3px solid #E0E0E0;border-radius:15px;padding:15px;text-align:center;box-shadow:var(--shadow)}
+.album-card .emoji-pic{font-size:4rem;margin-bottom:10px}
+.album-card .caption{font-size:1.2rem;font-weight:700;color:#E65100}
+
+@media print{
+header,.progress-container,.section-header,.controls,.btn-menu,.home-card .menu-grid,.listen-btn-big,.reveal-model-btn,.reveal-btn,.check-btn,.submit-quiz-btn,.replay-btn,.mini-play,.read-all-btn,.no-print{display:none!important}
+body{background:#fff!important}
+.content-box{box-shadow:none;border:none;max-width:100%!important;padding:0!important}
+.model-answer-box{display:block!important}
+.unit-qp-paper{border:none;padding:0;box-shadow:none}
+#unitQPScreen.screen{display:flex!important}
+#unitQPScreen .section-header{display:none!important}
+}
+@media (max-width:600px){.main-title{font-size:1.6rem}.sub-title{font-size:1.1rem}.options-grid{grid-template-columns:1fr}.quiz-opts{grid-template-columns:1fr}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+<div id="app">
+<header>
+<div class="logo-area" onclick="showScreen('homeScreen')">
+    <div style="font-size:1.8rem">🌿</div>
+    <div>
+        <h1>ജീവികളും ചുറ്റുപാടും</h1>
+        <span>STD 4 · EVS · UNIT 1</span>
+        <div class="sub ml">നാലാം ക്ലാസ് • പരിസരപഠനം</div>
+    </div>
+</div>
+<div class="stats-bar">
+    <div class="stat-item">⭐ <span id="valScore">0</span></div>
+    <div class="stat-item">❤️ <span id="valLives">5</span></div>
+    <div class="stat-item">🏆 <span id="valStars">0</span></div>
+</div>
+<div class="controls">
+    <button class="icon-btn" id="btnAudioToggle" onclick="toggleAudio()" title="Sound">🔊</button>
+    <button class="icon-btn" onclick="printPage()" title="Print">🖨️</button>
+    <button class="icon-btn" onclick="downloadPage()" title="Download">⬇️</button>
+    <button class="icon-btn" onclick="toggleFullscreen()" title="Full Screen">⛶</button>
+    <button class="icon-btn" onclick="showScreen('homeScreen')" title="Home">🏠</button>
+</div>
+</header>
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+<div id="homeScreen" class="screen active">
+<div class="home-card">
+<h1 class="main-title">🌿 ജീവികളും ചുറ്റുപാടും</h1>
+<h2 class="sub-title">യൂണിറ്റ് 1 : പരിസരപഠനം</h2>
+<div class="quote-box">"ഭൂമിയിലെ ഓരോ ജീവിക്കും ഈ പ്രകൃതിയിൽ ജീവിക്കാൻ അവകാശമുണ്ട്."</div>
+<div class="menu-grid">
+    <button class="btn-menu b1" onclick="openChoose('read')">📖 പാഠഭാഗങ്ങൾ വായിക്കാം</button>
+    <button class="btn-menu b2" onclick="openChoose('obs_exp')">🔍 നിരീക്ഷണം & പരീക്ഷണം</button>
+    <button class="btn-menu b6" onclick="openChoose('activities')">📝 പ്രവർത്തനങ്ങൾ</button>
+    <button class="btn-menu b13" onclick="openChoose('classify')">🗂️ വർഗീകരണം</button>
+    <button class="btn-menu b3" onclick="openChoose('games')">🎮 കളികൾ</button>
+    <button class="btn-menu b4" onclick="openChoose('quiz')">❓ ക്വിസ്</button>
+    <button class="btn-menu b9" onclick="openChoose('diary')">📓 നിരീക്ഷണ ഡയറി</button>
+    <button class="btn-menu b12" onclick="openChoose('album')">🖼️ ചിത്ര ആൽബം</button>
+    <button class="btn-menu b10" onclick="showScreen('modelQPScreen')">📋 മോഡൽ ചോദ്യപേപ്പർ</button>
+    <button class="btn-menu b18" onclick="showScreen('unitQPScreen')">📄 യൂണിറ്റ് ടെസ്റ്റ്</button>
+</div>
+</div>
+</div>
+
+<div id="chooseScreen" class="screen">
+<div class="section-header"><div class="section-title" id="chooseTitle">ഭാഗം തിരഞ്ഞെടുക്കുക</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+<div class="content-box"><div class="choose-wrap" id="chooseList"></div></div>
+</div>
+
+<div id="contentScreen" class="screen">
+<div class="section-header"><div class="section-title" id="contentTitle">Content</div><button class="back-btn" id="contentBackBtn" onclick="goBackFromContent()">Back</button></div>
+<div class="content-box" id="contentBody"></div>
+</div>
+
+<div id="gamesMenuScreen" class="screen">
+<div class="section-header"><div class="section-title" id="gamesMenuTitle">🎮 കളികൾ</div><button class="back-btn" onclick="openChoose('games')">Back</button></div>
+<div class="menu-grid" style="max-width:720px;margin:10px auto" id="gamesButtons"></div>
+</div>
+
+<div id="game1Screen" class="screen">
+<div class="game-box">
+<div class="game-instruction">🎮 ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക!</div>
+<div class="options-grid" id="g1OptionsGrid"></div>
+</div>
+</div>
+
+<div id="modelQPScreen" class="screen">
+    <div class="section-header"><div class="section-title">📋 മോഡൽ ചോദ്യപേപ്പർ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+    <div class="content-box" id="modelQPContainer"></div>
+</div>
+
+<div id="unitQPScreen" class="screen">
+    <div class="section-header"><div class="section-title">📄 യൂണിറ്റ് ടെസ്റ്റ്</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+    <div class="content-box" style="max-width:900px">
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px" class="no-print">
+            <button class="btn-menu b1" style="padding:10px 22px;box-shadow:0 4px 0 rgba(0,0,0,.2)" onclick="printUnitQP()">🖨️ Print</button>
+            <button class="btn-menu b3" style="padding:10px 22px;box-shadow:0 4px 0 rgba(0,0,0,.2)" onclick="downloadUnitQPasPDF()">⬇️ Download PDF</button>
+        </div>
+        <div id="unitQPPaper" class="unit-qp-paper"></div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="rewardModal">
+    <div class="reward-card">
+        <div class="reward-icon">🏅</div>
+        <h2 class="reward-title">മിടുക്കൻ / മിടുക്കി!</h2>
+        <p class="reward-subtitle">നിങ്ങൾ ഈ പ്രവർത്തനം വിജയകരമായി പൂർത്തിയാക്കി!</p>
+        <button class="primary-action-btn" onclick="closeRewardModal()">തുടരുക</button>
+    </div>
+</div>
+
+</div>
+
+<script>
+let state = {score:0, lives:5, stars:0, audioEnabled:true, activeGame:null, currentGameIndex:0, gameQueue:[], quizSubmitted:false, currentSection:null, currentLesson:null, lastChooseSection:null, visited:{}};
+
+const LESSONS = [
+    {id:'habitat', emoji:'🏞️', title:'ആവാസം', sub:'പ്രകൃതിദത്തവും മനുഷ്യനിർമ്മിതവും'},
+    {id:'adapt', emoji:'🐟', title:'അനുകൂലനങ്ങൾ', sub:'ചുറ്റുപാടിന് അനുയോജ്യമായ സവിശേഷതകൾ'},
+    {id:'protect', emoji:'🌍', title:'സംരക്ഷണം', sub:'ആവാസങ്ങളുടെ സംരക്ഷണം'}
+];
+
+const SECTION_TITLES = {
+    read: '📖 പാഠഭാഗങ്ങൾ വായിക്കാം',
+    obs_exp: '🔍 നിരീക്ഷണം & പരീക്ഷണം',
+    activities: '📝 പ്രവർത്തനങ്ങൾ',
+    classify: '🗂️ വർഗീകരണം',
+    games: '🎮 കളികൾ',
+    quiz: '❓ ക്വിസ്',
+    diary: '📓 നിരീക്ഷണ ഡയറി',
+    album: '🖼️ ചിത്ര ആൽബം'
+};
+
+/* Text Content for Reading */
+const TEXT_HABITAT = [
+    "ഒരു ജീവി വസിക്കുന്ന ചുറ്റുപാടാണ് അതിന്റെ ആവാസം.",
+    "കുളം, കാട്, പുൽമേട്, കടൽ എന്നിവ പ്രകൃതിദത്ത ആവാസങ്ങളാണ്.",
+    "അക്വേറിയം, പൂന്തോട്ടം എന്നിവ മനുഷ്യനിർമ്മിത ആവാസങ്ങളാണ്.",
+    "ആവാസത്തിൽ ജീവനുള്ളതും ജീവനില്ലാത്തതുമായ ഘടകങ്ങളുണ്ട്.",
+    "സസ്യങ്ങൾ, ജന്തുക്കൾ എന്നിവ ജീവനുള്ള ഘടകങ്ങളാണ്.",
+    "മണ്ണ്, വായു, ജലം എന്നിവ ജീവനില്ലാത്ത ഘടകങ്ങളാണ്."
+];
+
+const TEXT_ADAPT = [
+    "ജീവികൾക്ക് അവ ജീവിക്കുന്ന ചുറ്റുപാടിന് അനുയോജ്യമായ സവിശേഷതകളുണ്ട്. ഇവയാണ് അനുകൂലനങ്ങൾ.",
+    "മത്സ്യങ്ങൾക്ക് ശ്വസിക്കാൻ സഹായിക്കുന്നത് ശകുലങ്ങൾ (Gills) ആണ്.",
+    "തവളയ്ക്ക് വെള്ളത്തിൽ നീന്താൻ വിരലുകൾക്കിടയിൽ ചർമ്മമുണ്ട്.",
+    "ആമ്പലിന്റെ തണ്ടുകളിൽ വായു അറകളുണ്ട്. ഇത് വെള്ളത്തിൽ പൊങ്ങിക്കിടക്കാൻ സഹായിക്കുന്നു.",
+    "മരുഭൂമിയിലെ കള്ളിച്ചെടിക്ക് മാംസളമായ തണ്ടുണ്ട്. ഇതിൽ ജലം സംഭരിക്കുന്നു.",
+    "ഇലപ്രാണി, പുൽച്ചാടി എന്നിവയ്ക്ക് ശത്രുക്കളിൽ നിന്ന് രക്ഷനേടാൻ പ്രത്യേക നിറവും ആകൃതിയുമുണ്ട്."
+];
+
+const TEXT_PROTECT = [
+    "ജീവികൾ വാസസ്ഥലത്തിനും ആഹാരത്തിനും പരസ്പരം ആശ്രയിക്കുന്നു.",
+    "മനുഷ്യന്റെ ഇടപെടൽ മൂലം പല ജീവികളുടെയും ആവാസം നഷ്ടപ്പെടുന്നു.",
+    "കുന്നുകൾ ഇടിക്കുന്നതും വയലുകൾ നികത്തുന്നതും പ്രകൃതിയെ നശിപ്പിക്കുന്നു.",
+    "മലിനീകരണം തടയാൻ നമ്മൾ മാലിന്യങ്ങൾ ശരിയായി സംസ്കരിക്കണം.",
+    "പൊതുസ്ഥലങ്ങളിൽ മരങ്ങൾ വെച്ചുപിടിപ്പിക്കണം.",
+    "നമ്മുടെ ഭൂമിയെ നാം തന്നെ സംരക്ഷിക്കണം."
+];
+
+/* Quiz Data */
+const QUIZ_DATA = {
+    habitat: [
+        {q: "ഇവയിൽ പ്രകൃതിദത്ത ആവാസം ഏത്?", opts: ["അക്വേറിയം", "കാട്", "പൂന്തോട്ടം", "വീട്"], ans: 1},
+        {q: "ആവാസത്തിലെ ജീവനില്ലാത്ത ഘടകം ഏത്?", opts: ["സസ്യങ്ങൾ", "മൃഗങ്ങൾ", "വായു", "പക്ഷികൾ"], ans: 2},
+        {q: "മനുഷ്യനിർമ്മിത ആവാസത്തിന് ഉദാഹരണം?", opts: ["കുളം", "പുഴ", "അക്വേറിയം", "കടൽ"], ans: 2}
+    ],
+    adapt: [
+        {q: "മത്സ്യങ്ങളെ ശ്വസിക്കാൻ സഹായിക്കുന്ന അവയവം?", opts: ["ചെകിളമൂടി", "ശകുലങ്ങൾ", "വാൽചിറക്", "കണ്ണ്"], ans: 1},
+        {q: "തവളയ്ക്ക് വെള്ളത്തിൽ നീന്താൻ സഹായിക്കുന്നത് എന്ത്?", opts: ["ചിറകുകൾ", "വാല്", "ചർമ്മത്താൽ ബന്ധിച്ച വിരലുകൾ", "കൊമ്പ്"], ans: 2},
+        {q: "ആമ്പൽ വെള്ളത്തിൽ പൊങ്ങിക്കിടക്കാൻ കാരണം?", opts: ["ഭാരം കൂടുതലാണ്", "തണ്ടിലെ വായു അറകൾ", "വേരുകൾ", "ഇലയുടെ നിറം"], ans: 1},
+        {q: "ഇലകൾക്കിടയിൽ ഒളിഞ്ഞിരിക്കാൻ സഹായിക്കുന്ന ജീവി?", opts: ["മീൻ", "ആന", "ഇലപ്രാണി", "പട്ടി"], ans: 2}
+    ],
+    protect: [
+        {q: "പ്രകൃതിയെ നശിപ്പിക്കുന്ന പ്രവർത്തനം ഏത്?", opts: ["മരം നടുക", "മാലിന്യം വലിച്ചെറിയുക", "ജലം സംരക്ഷിക്കുക", "പുഴ വൃത്തിയാക്കുക"], ans: 1},
+        {q: "ജീവലോകത്തിന്റെ നിലനിൽപ്പിന് അടിസ്ഥാനം?", opts: ["മലിനീകരണം", "കുന്നിടിക്കൽ", "പരസ്പരാശ്രയത്വം", "മരം വെട്ടൽ"], ans: 2}
+    ]
+};
+
+let audioCtx = null, chosenVoice = null;
+function initAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)()}
+function playSound(type){
+    if(!state.audioEnabled)return;
+    initAudio();
+    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    const now=audioCtx.currentTime;
+    if(type==='correct'){osc.type='sine';osc.frequency.setValueAtTime(523.25,now);osc.frequency.exponentialRampToValueAtTime(783.99,now+.3);gain.gain.setValueAtTime(.3,now);gain.gain.exponentialRampToValueAtTime(.01,now+.4);osc.start(now);osc.stop(now+.4)}
+    else if(type==='wrong'){osc.type='sawtooth';osc.frequency.setValueAtTime(220,now);osc.frequency.linearRampToValueAtTime(130,now+.3);gain.gain.setValueAtTime(.3,now);gain.gain.exponentialRampToValueAtTime(.01,now+.35);osc.start(now);osc.stop(now+.35)}
+    else if(type==='click'){osc.type='triangle';osc.frequency.setValueAtTime(400,now);gain.gain.setValueAtTime(.15,now);gain.gain.exponentialRampToValueAtTime(.01,now+.08);osc.start(now);osc.stop(now+.08)}
+    else if(type==='fanfare'){[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.setValueAtTime(f,now+i*.12);g.gain.setValueAtTime(.2,now+i*.12);g.gain.exponentialRampToValueAtTime(.01,now+i*.12+.3);o.start(now+i*.12);o.stop(now+i*.12+.3)})}
+}
+
+function pickVoice(){
+    if(!('speechSynthesis'in window))return null;
+    const voices=window.speechSynthesis.getVoices();
+    if(!voices.length)return null;
+    chosenVoice=voices.find(v=>v.lang.startsWith('ml')) || voices.find(v=>v.lang==='en-IN') || voices[0];
+    return chosenVoice;
+}
+
+function speakText(text,onend){
+    if(!state.audioEnabled){if(onend)onend();return;}
+    if('speechSynthesis'in window){
+        window.speechSynthesis.cancel();
+        const u=new SpeechSynthesisUtterance(text);
+        u.lang='ml-IN'; 
+        u.rate=0.85; 
+        const v=chosenVoice||pickVoice();
+        if(v)u.voice=v;
+        if(onend)u.onend=onend;
+        u.onerror=function(){if(onend)onend()};
+        window.speechSynthesis.speak(u);
+    }else if(onend)onend();
+}
+
+function toggleAudio(){state.audioEnabled=!state.audioEnabled;document.getElementById('btnAudioToggle').innerText=state.audioEnabled?'🔊':'🔇';if(!state.audioEnabled)window.speechSynthesis.cancel()}
+function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen().catch(()=>{})}else if(document.exitFullscreen){document.exitFullscreen()}}
+function printPage(){playSound('click');window.print()}
+function downloadPage(){
+    playSound('click');
+    try{
+        const htmlContent="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+        const blob=new Blob([htmlContent],{type:'text/html'});
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url;a.download='EVS_Std4_Unit1_Malayalam.html';
+        document.body.appendChild(a);a.click();document.body.removeChild(a);
+        setTimeout(()=>URL.revokeObjectURL(url),3000)
+    }catch(e){alert('Download not supported. Use Print.')}
+}
+
+function updateStatsUI(){
+    document.getElementById('valScore').innerText=state.score;
+    document.getElementById('valLives').innerText=state.lives;
+    document.getElementById('valStars').innerText=state.stars;
+    document.getElementById('progressBar').style.width=Math.min(100,state.score/2.5)+'%';
+}
+
+function showRewardModal(){playSound('fanfare');document.getElementById('rewardModal').classList.add('active')}
+function closeRewardModal(){document.getElementById('rewardModal').classList.remove('active');showScreen('homeScreen')}
+
+function revealModel(id,btn){
+    const el=document.getElementById(id);
+    const showing=el.style.display==='block';
+    el.style.display=showing?'none':'block';
+    if(!showing){
+        state.score+=5;updateStatsUI();
+        if(btn)btn.innerText='🙈 ഉത്തരം മറയ്ക്കുക';
+    }else if(btn){
+        btn.innerText='💡 ഉത്തരം കാണുക';
+    }
+}
+
+function genericCheck(selClass,resultId){
+    const sels=document.querySelectorAll('.'+selClass);
+    let correct=0;
+    sels.forEach(s=>{
+        if(s.value.toLowerCase().trim()===s.dataset.ans.toLowerCase().trim()){
+            s.style.borderColor='#4CAF50';correct++;
+        }else{
+            s.style.borderColor='#F44336';
+        }
+    });
+    const r=document.getElementById(resultId);
+    r.style.color=correct===sels.length?'#2E7D32':'#C62828';
+    r.innerText=`Score: ${correct}/${sels.length}  ${correct===sels.length?'മിടുക്കൻ/മിടുക്കി!':'വീണ്ടും ശ്രമിക്കൂ!'}`;
+    if(correct===sels.length){
+        state.score+=15;state.stars+=1;updateStatsUI();playSound('correct');
+    }else{
+        playSound('wrong');
+    }
+}
+
+function showScreen(id){
+    playSound('click');
+    if('speechSynthesis'in window)window.speechSynthesis.cancel();
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    const t=document.getElementById(id);
+    if(t)t.classList.add('active');
+    if(id==='modelQPScreen')renderModelQP();
+    if(id==='unitQPScreen')renderUnitQP();
+}
+
+function openChoose(section){
+    state.currentSection=section;
+    state.lastChooseSection=section;
+    if(section === 'diary' || section === 'album') {
+        renderContentFor(section, 'all');
+        return;
+    }
+    document.getElementById('chooseTitle').innerText=SECTION_TITLES[section]||'ഭാഗം തിരഞ്ഞെടുക്കുക';
+    const list=document.getElementById('chooseList');
+    list.innerHTML='';
+    LESSONS.forEach(L=>{
+        const d=document.createElement('div');
+        d.className='lesson-pick';
+        d.innerHTML=`<div class="lp-emoji">${L.emoji}</div><div><div class="lp-title">${L.title}</div><div class="lp-sub">${L.sub}</div></div>`;
+        d.onclick=()=>selectLesson(L.id);
+        list.appendChild(d);
+    });
+    showScreen('chooseScreen');
+}
+
+function selectLesson(lessonId){
+    state.currentLesson=lessonId;
+    state.visited[state.currentSection+'_'+lessonId]=true;
+    if(state.currentSection==='games'){
+        openGamesMenu(lessonId);
+        return;
+    }
+    renderContentFor(state.currentSection,lessonId);
+}
+
+function goBackFromContent(){
+    if(state.lastChooseSection === 'diary' || state.lastChooseSection === 'album') showScreen('homeScreen');
+    else if(state.lastChooseSection) openChoose(state.lastChooseSection);
+    else showScreen('homeScreen');
+}
+
+function openGamesMenu(lessonId){
+    renderGame(lessonId);
+}
+
+function renderContentFor(section,lessonId){
+    const L=LESSONS.find(x=>x.id===lessonId);
+    document.getElementById('contentTitle').innerText=(SECTION_TITLES[section]||section) + (L ? ' → '+L.title : '');
+    const body=document.getElementById('contentBody');
+    body.innerHTML='';
+
+    if(section==='read') renderRead(body,lessonId);
+    else if(section==='obs_exp') renderObsExp(body,lessonId);
+    else if(section==='activities') renderActivities(body,lessonId);
+    else if(section==='classify') renderClassify(body,lessonId);
+    else if(section==='quiz') renderQuiz(body,lessonId);
+    else if(section==='diary') renderDiary(body);
+    else if(section==='album') renderAlbum(body);
+
+    showScreen('contentScreen');
+}
+
+function renderRead(body,lessonId){
+    let lines=[], title='';
+    if(lessonId==='habitat'){lines=TEXT_HABITAT; title='ആവാസങ്ങൾ';}
+    else if(lessonId==='adapt'){lines=TEXT_ADAPT; title='അനുകൂലനങ്ങൾ';}
+    else if(lessonId==='protect'){lines=TEXT_PROTECT; title='ആവാസ സംരക്ഷണം';}
+
+    let html = `<div class="story-title-wrap"><span class="story-title">${title}</span></div><button class="read-all-btn" id="readAllBtn">🔊 കേൾക്കാം</button><div id="storyParas"></div>`;
+    body.innerHTML = html;
+
+    const paras=document.getElementById('storyParas');
+    lines.forEach(line=>{
+        const div=document.createElement('div');
+        div.className='story-para';
+        div.innerHTML=`<p>${line}</p><button class="mini-play" onclick="speakText(this.dataset.t)" data-t="${line.replace(/"/g,'&quot;')}">🔊</button>`;
+        paras.appendChild(div);
+    });
+
+    let reading=false;
+    document.getElementById('readAllBtn').onclick=function(){
+        if(reading){window.speechSynthesis.cancel();reading=false; this.innerText='🔊 കേൾക്കാം'; return}
+        reading=true; let i=0; this.innerText='⏹️ നിർത്തുക';
+        function next(){if(i>=lines.length||!reading){reading=false; document.getElementById('readAllBtn').innerText='🔊 കേൾക്കാം'; return}speakText(lines[i],()=>{i++;next()})}
+        next();
+    }
+}
+
+function renderObsExp(body,lessonId){
+    if(lessonId === 'habitat') {
+        body.innerHTML = `
+        <div class="activity-heading">🔍 നിരീക്ഷണം: സ്കൂൾ പരിസരം</div>
+        <div class="activity-block">
+            <p>നിങ്ങളുടെ സ്കൂൾ പരിസരം നിരീക്ഷിച്ച് അവിടെ കാണുന്ന ജീവികളുടെ പേരുകൾ താഴെ എഴുതുക.</p>
+            <textarea class="write-box" placeholder="ഉദാഹരണം: കാക്ക, ഉറുമ്പ്, പട്ടി..."></textarea>
+            <button class="check-btn" onclick="showRewardModal()">Save</button>
+        </div>`;
+    } else if(lessonId === 'adapt') {
+        body.innerHTML = `
+        <div class="activity-heading">🔬 പരീക്ഷണം: ചെകിളപ്പൂക്കൾ നിരീക്ഷിക്കാം</div>
+        <div class="activity-block">
+            <p>അയല അല്ലെങ്കിൽ മത്തി പോലെയുള്ള ഒരു മീനിന്റെ ചെകിളമൂടി അല്പം പൊക്കി നോക്കൂ. എന്താണ് കാണാൻ കഴിയുന്നത്?</p>
+            <textarea class="write-box" placeholder="ചുവന്ന നിറത്തിലുള്ള ശകുലങ്ങൾ കാണാം..."></textarea>
+            <button class="reveal-model-btn" onclick="revealModel('obsModel',this)">💡 ഉത്തരം കാണുക</button>
+            <div class="model-answer-box" id="obsModel">മത്സ്യത്തിന്റെ ശ്വസനാവയവങ്ങളായ ചുവന്ന നിറത്തിലുള്ള ശകുലങ്ങൾ (Gills) കാണാൻ കഴിയും. വെള്ളത്തിൽ ലയിച്ചുചേർന്ന ഓക്സിജൻ വലിച്ചെടുക്കാൻ ഇത് സഹായിക്കുന്നു.</div>
+        </div>`;
+    } else {
+        body.innerHTML = `<div class="activity-heading">പരിസ്ഥിതി നിരീക്ഷണം</div><div class="activity-block"><p>മലിനീകരണത്തിന്റെ കാരണങ്ങൾ നിരീക്ഷിക്കുക.</p><textarea class="write-box"></textarea></div>`;
+    }
+}
+
+function renderActivities(body,lessonId){
+    if(lessonId === 'adapt') {
+        body.innerHTML = `
+        <div class="activity-heading">💬 ആശയ വിനിമയം</div>
+        <div class="activity-block">
+            <p>തവളയും ആമ്പലും തമ്മിലുള്ള സംഭാഷണം പൂർത്തിയാക്കുക.</p>
+            <textarea class="write-box" placeholder="തവള: വിരലുകൾ തമ്മിൽ ചർമ്മത്താൽ ബന്ധിച്ചിരിക്കുന്നതിനാൽ എനിക്ക് വെള്ളത്തിൽ നീന്താൻ കഴിയും.&#10;ആമ്പൽ: എന്റെ തണ്ടുകളിലെ ..."></textarea>
+            <button class="reveal-model-btn" onclick="revealModel('convModel',this)">💡 ഉത്തരം കാണുക</button>
+            <div class="model-answer-box" id="convModel">ആമ്പൽ: എന്റെ തണ്ടുകളിലെ വായു അറകളുടെ സഹായത്തോടെയാണ് ഞാൻ വെള്ളത്തിൽ പൊങ്ങിനിൽക്കുന്നത്!</div>
+        </div>
+        <div class="activity-heading">📏 അളക്കൽ (Let's Measure)</div>
+        <div class="activity-block">
+            <p>നിങ്ങൾ നിരീക്ഷിച്ച വിവിധ ഇലകളുടെ നീളം സ്കെയിൽ ഉപയോഗിച്ച് അളന്ന് എഴുതുക.</p>
+            <p>മാവില: <input type="text" class="fillbox" placeholder=".. cm"></p>
+            <p>ആമ്പലില: <input type="text" class="fillbox" placeholder=".. cm"></p>
+        </div>`;
+    } else {
+        body.innerHTML = `
+        <div class="activity-heading">📝 വിട്ടുപോയവ പൂരിപ്പിക്കുക</div>
+        <div class="activity-block">
+            <p>മത്സ്യത്തിന് ശ്വസിക്കാൻ <input type="text" class="fillbox a-fill" data-ans="ശകുലങ്ങൾ" placeholder="..."> സഹായിക്കുന്നു.</p>
+            <p>കള്ളിച്ചെടിക്ക് <input type="text" class="fillbox a-fill" data-ans="മാംസളമായ" placeholder="..."> തണ്ടാണുള്ളത്.</p>
+            <button class="check-btn" onclick="genericCheck('a-fill','aRes')">Check</button><div id="aRes" class="result-msg"></div>
+        </div>`;
+    }
+}
+
+function renderClassify(body, lessonId){
+    body.innerHTML = `
+    <div class="activity-heading">🗂️ വർഗീകരണം (Classification)</div>
+    <div class="activity-block">
+        <p>താഴെ കൊടുത്തിരിക്കുന്നവയെ <b>പ്രകൃതിദത്ത ആവാസം</b> എന്നും <b>മനുഷ്യനിർമ്മിത ആവാസം</b> എന്നും തിരിക്കുക:</p>
+        <p style="font-weight:600; color:#E65100; margin-bottom:10px;">കാട്, കുളം, അക്വേറിയം, പുൽമേട്, പൂന്തോട്ടം, കടൽ</p>
+        <p>പ്രകൃതിദത്തം:<br> <input type="text" class="fillbox a-fill4" style="width:100%" data-ans="കാട്, കുളം, പുൽമേട്, കടൽ" placeholder="..."></p>
+        <br>
+        <p>മനുഷ്യനിർമ്മിതം:<br> <input type="text" class="fillbox a-fill4" style="width:100%" data-ans="അക്വേറിയം, പൂന്തോട്ടം" placeholder="..."></p>
+        <button class="check-btn" onclick="genericCheck('a-fill4','aRes4')">Check</button><div id="aRes4" class="result-msg"></div>
+    </div>`;
+}
+
+function renderQuiz(body,lessonId){
+    const quiz=QUIZ_DATA[lessonId] || QUIZ_DATA['habitat'];
+    state.quizSubmitted=false;
+    body.innerHTML=`<div id="quizScoreBox" style="display:none" class="quiz-score-box"></div><div id="quizContainer"></div><div style="text-align:center"><button class="submit-quiz-btn" onclick="submitQuiz('${lessonId}')">✅ ഉത്തരങ്ങൾ നൽകുക</button></div>`;
+    const c=document.getElementById('quizContainer');
+    quiz.forEach((item,qi)=>{
+        const qd=document.createElement('div');
+        qd.className='quiz-q';
+        qd.innerHTML=`<div class="qtext">${qi+1}. ${item.q}</div><div class="quiz-opts" id="qopts${qi}"></div>`;
+        c.appendChild(qd);
+        const od=qd.querySelector('#qopts'+qi);
+        item.opts.forEach((opt,oi)=>{
+            const b=document.createElement('div');
+            b.className='quiz-opt';
+            b.innerText=opt;
+            b.dataset.qi=qi;
+            b.dataset.oi=oi;
+            b.onclick=()=>{if(state.quizSubmitted)return;document.querySelectorAll(`#qopts${qi} .quiz-opt`).forEach(e=>e.classList.remove('picked'));b.classList.add('picked');playSound('click')};
+            od.appendChild(b);
+        });
+    });
+}
+
+function submitQuiz(lessonId){
+    if(state.quizSubmitted)return;
+    state.quizSubmitted=true;
+    const quiz=QUIZ_DATA[lessonId] || QUIZ_DATA['habitat'];
+    let score=0;
+    quiz.forEach((item,qi)=>{
+        const opts=document.querySelectorAll(`#qopts${qi} .quiz-opt`);
+        const picked=document.querySelector(`#qopts${qi} .picked`);
+        if(picked&&parseInt(picked.dataset.oi)===item.ans)score++;
+        opts.forEach(o=>{
+            if(parseInt(o.dataset.oi)===item.ans)o.classList.add('correct-ans');
+            else if(o.classList.contains('picked'))o.classList.add('wrong-ans');
+        });
+    });
+    state.score+=score*10;
+    state.stars+=(score>=Math.ceil(quiz.length*.8)?2:1);
+    updateStatsUI();
+    const box=document.getElementById('quizScoreBox');
+    box.style.display='block';
+    box.innerHTML=`നിങ്ങളുടെ സ്കോർ: ${score} / ${quiz.length}  ${score>=Math.ceil(quiz.length*.8)?'അതിഗംഭീരം!':'കൂടുതൽ പരിശീലിക്കുക!'}`;
+    playSound(score>=Math.ceil(quiz.length*.8)?'fanfare':'correct');
+}
+
+function renderDiary(body) {
+    body.innerHTML = `
+    <div class="activity-heading">📓 നിരീക്ഷണ ഡയറി</div>
+    <div class="activity-block">
+        <p>നിങ്ങളുടെ വീട്ടുപരിസരത്ത് ഇന്ന് നിരീക്ഷിച്ച ജീവികളുടെയും സസ്യങ്ങളുടെയും പേരുകൾ ഡയറിയിൽ എഴുതുക.</p>
+        <p>തിയ്യതി: <input type="date" class="fillbox" style="margin-bottom:10px;"></p>
+        <textarea class="write-box" placeholder="ഞാൻ ഇന്ന് ഒരു മനോഹരമായ പൂമ്പാറ്റയെ കണ്ടു..."></textarea>
+        <button class="check-btn" onclick="showRewardModal()">സൂക്ഷിക്കുക (Save)</button>
+    </div>`;
+}
+
+function renderAlbum(body) {
+    const albumItems = [
+        {emoji: '🐟', text: 'മത്സ്യം (Fish)'},
+        {emoji: '🐸', text: 'തവള (Frog)'},
+        {emoji: '🌸', text: 'ആമ്പൽ (Lotus)'},
+        {emoji: '🌵', text: 'കള്ളിച്ചെടി (Cactus)'},
+        {emoji: '🐛', text: 'പുഴു (Caterpillar)'},
+        {emoji: '🦗', text: 'പുൽച്ചാടി (Grasshopper)'}
+    ];
+    body.innerHTML = `<div class="activity-heading">🖼️ ചിത്ര ആൽബം: ജീവികളും സസ്യങ്ങളും</div><div class="album-grid">
+        ${albumItems.map(i => `<div class="album-card"><div class="emoji-pic">${i.emoji}</div><div class="caption">${i.text}</div></div>`).join('')}
+    </div>`;
+}
+
+function renderGame(lessonId) {
+    const qData = [
+        {q: "ചെകിളപ്പൂക്കൾ ഉള്ള ജീവി ഏത്?", opts: ["തവള", "മത്സ്യം"], ans: "മത്സ്യം"},
+        {q: "വായു അറകൾ ഉള്ള സസ്യം?", opts: ["ആമ്പൽ", "ചെമ്പരത്തി"], ans: "ആമ്പൽ"},
+        {q: "മനുഷ്യനിർമ്മിത ആവാസം?", opts: ["അക്വേറിയം", "കാട്"], ans: "അക്വേറിയം"}
+    ];
+    
+    let currentQ = 0;
+    
+    function loadQ() {
+        const item = qData[currentQ];
+        const grid = document.getElementById('g1OptionsGrid');
+        grid.innerHTML = '';
+        document.querySelector('.game-instruction').innerText = item.q;
+        item.opts.forEach(opt => {
+            const btn = document.createElement('div');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.onclick = () => {
+                if(opt === item.ans) {
+                    btn.classList.add('correct');
+                    playSound('correct');
+                    setTimeout(() => {
+                        currentQ++;
+                        if(currentQ < qData.length) loadQ();
+                        else showRewardModal();
+                    }, 1000);
+                } else {
+                    btn.classList.add('wrong');
+                    playSound('wrong');
+                }
+            };
+            grid.appendChild(btn);
+        });
+    }
+    
+    loadQ();
+    showScreen('game1Screen');
+}
+
+function renderModelQP(){
+    document.getElementById('modelQPContainer').innerHTML=`
+    <div style="text-align:center;margin-bottom:18px"><h2 style="color:#00BCD4;font-size:1.6rem">മോഡൽ ചോദ്യപേപ്പർ</h2><div class="ml">യൂണിറ്റ് 1 • ജീവികളും ചുറ്റുപാടും</div><div style="font-size:1rem;color:#555;margin-top:6px">Max Marks: 20 | Time: 45 minutes</div></div>
+    <div class="qp-section">
+        <div class="qp-heading">I. ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കുക (4 × 1 = 4)</div>
+        <div class="qp-q"><span class="qnum">1.</span> മത്സ്യങ്ങൾക്ക് ശ്വസിക്കാൻ സഹായിക്കുന്നത്?<br>(a) കൊമ്പ് (b) ശകുലങ്ങൾ (c) കണ്ണ്</div>
+        <div class="qp-q"><span class="qnum">2.</span> തവളയ്ക്ക് വെള്ളത്തിൽ നീന്താൻ സഹായിക്കുന്നത്?<br>(a) ചിറക് (b) ചർമ്മത്താൽ ബന്ധിച്ച വിരലുകൾ (c) വാൽ</div>
+        <div class="qp-q"><span class="qnum">3.</span> പ്രകൃതിദത്ത ആവാസത്തിന് ഉദാഹരണം?<br>(a) കാട് (b) അക്വേറിയം (c) പൂന്തോട്ടം</div>
+        <div class="qp-q"><span class="qnum">4.</span> ഇലകൾക്കിടയിൽ ഒളിഞ്ഞിരിക്കാൻ സഹായിക്കുന്ന സവിശേഷതയുള്ളത്?<br>(a) നായ (b) ഇലപ്രാണി (c) പശു</div>
+    </div>
+    <div class="qp-section">
+        <div class="qp-heading">II. പൂരിപ്പിക്കുക (3 × 1 = 3)</div>
+        <div class="qp-q">1. മരുഭൂമിയിലെ കള്ളിച്ചെടിക്ക് ___________ തണ്ടാണുള്ളത്.<br>2. ആമ്പലിന്റെ തണ്ടുകളിലെ ___________ വെള്ളത്തിൽ പൊങ്ങിക്കിടക്കാൻ സഹായിക്കുന്നു.<br>3. ഒരു ജീവി വസിക്കുന്ന ചുറ്റുപാടാണ് അതിന്റെ ___________.</div>
+    </div>
+    <div class="qp-section">
+        <div class="qp-heading">III. ഉത്തരം എഴുതുക (2 × 2 = 4)</div>
+        <div class="qp-q"><span class="qnum">1.</span> മത്സ്യങ്ങൾക്ക് വെള്ളത്തിൽ സുഗമമായി സഞ്ചരിക്കാൻ സഹായിക്കുന്ന സവിശേഷതകൾ എന്തെല്ലാം?</div>
+        <div class="qp-q"><span class="qnum">2.</span> എന്താണ് അനുകൂലനം (Adaptation)?</div>
+    </div>
+    <button class="reveal-model-btn" style="width:100%;margin-top:10px" onclick="revealModel('qpAnswers',this)">💡 ഉത്തരങ്ങൾ കാണുക</button>
+    <div class="model-answer-box" id="qpAnswers">
+        I. 1(b), 2(b), 3(a), 4(b)<br>
+        II. 1. മാംസളമായ 2. വായു അറകൾ 3. ആവാസം<br>
+        III. 1. കൂർത്ത ആകൃതി, ചിറകുകൾ, വഴുവഴുപ്പുള്ള ശരീരം. 2. ജീവികൾക്ക് അവ ജീവിക്കുന്ന ചുറ്റുപാടിന് അനുയോജ്യമായുള്ള ശാരീരിക സവിശേഷതകളാണ് അനുകൂലനങ്ങൾ.
+    </div>`;
+}
+
+function renderUnitQP(){
+    const paper = document.getElementById('unitQPPaper');
+    paper.innerHTML = `
+        <div class="qp-school">യൂണിറ്റ് മൂല്യനിർണ്ണയം - 2026</div>
+        <div class="qp-title">ജീവികളും ചുറ്റുപാടും</div>
+        <div class="qp-meta"><span>ക്ലാസ്: 4</span><span>വിഷയം: പരിസരപഠനം</span><span>സമയം: 1 മണിക്കൂർ</span><span>മാർക്ക്: 20</span></div>
+        
+        <div class="qp-act">
+            <div class="qp-act-h">പ്രവർത്തനം 1: കണ്ടെത്താം (4 മാർക്ക്)</div>
+            <p>താഴെ പറയുന്ന ജീവികൾക്ക് അവയുടെ ചുറ്റുപാടിൽ ജീവിക്കാൻ സഹായിക്കുന്ന പ്രത്യേകതകൾ എന്തെല്ലാം?</p>
+            <p>1. ആമ്പൽ : </p><div class="qp-lines"></div>
+            <p>2. തവള : </p><div class="qp-lines"></div>
+        </div>
+
+        <div class="qp-act">
+            <div class="qp-act-h">പ്രവർത്തനം 2: വർഗീകരിക്കാം (4 മാർക്ക്)</div>
+            <p>കാട്, അക്വേറിയം, പുൽമേട്, പൂന്തോട്ടം എന്നിവയെ തരംതിരിക്കുക.</p>
+            <p>പ്രകൃതിദത്ത ആവാസം:</p><div class="qp-lines"></div>
+            <p>മനുഷ്യനിർമ്മിത ആവാസം:</p><div class="qp-lines"></div>
+        </div>
+
+        <div class="qp-act">
+            <div class="qp-act-h">പ്രവർത്തനം 3: വിശദീകരിക്കാം (4 മാർക്ക്)</div>
+            <p>മത്സ്യങ്ങൾ ശ്വസിക്കുന്നത് എങ്ങനെയാണെന്ന് വിശദീകരിക്കുക.</p>
+            <div class="qp-lines"></div>
+            <div class="qp-lines"></div>
+            <div class="qp-lines"></div>
+        </div>
+
+        <div class="qp-act">
+            <div class="qp-act-h">പ്രവർത്തനം 4: സംഭാഷണം തയ്യാറാക്കാം (4 മാർക്ക്)</div>
+            <p>കുളത്തിൽ വെച്ച് കൊക്കും മീനും തമ്മിൽ കണ്ടുമുട്ടുന്നു. അവർ തമ്മിലുള്ള ഒരു സംഭാഷണം തയ്യാറാക്കുക.</p>
+            <div class="qp-lines"></div>
+            <div class="qp-lines"></div>
+            <div class="qp-lines"></div>
+            <div class="qp-lines"></div>
+        </div>
+
+        <div class="qp-footer">*** വിജയാശംസകൾ ***</div>
+    `;
+}
+
+function printUnitQP(){window.print()}
+function downloadUnitQPasPDF(){
+    const element = document.getElementById('unitQPPaper');
+    html2pdf().from(element).set({
+        margin: 10,
+        filename: 'EVS_Unit1_QP.pdf',
+        html2canvas: { scale: 2 },
+        jsPDF: { orientation: 'portrait' }
+    }).save();
+}
+
+window.onload=function(){
+    updateStatsUI();
+    if('speechSynthesis'in window){
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged=pickVoice;
+    }
+};
+
+</script>
+</body>
+</html>
